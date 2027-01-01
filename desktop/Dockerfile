@@ -86,7 +86,7 @@ RUN set -eux; \
 RUN test -f /defaults/startwm.sh && mv /defaults/startwm.sh /defaults/startwm.base.sh
 
 COPY root/ /
-RUN find /custom-cont-init.d /usr/local/bin /defaults/startwm.sh /opt/claude-vm-hostrun/scripts -type f \
+RUN find /custom-cont-init.d /usr/local/bin /usr/local/lib /defaults/startwm.sh /opt/claude-vm-hostrun/scripts -type f \
         -exec sed -i 's/\r$//' {} + -exec chmod 755 {} + && \
     chmod 644 /usr/local/lib/*.sh && \
     for loc in en_US.UTF-8 en_GB.UTF-8 en_SG.UTF-8 en_AU.UTF-8 en_CA.UTF-8 en_HK.UTF-8 en_IE.UTF-8 en_NZ.UTF-8; do \
@@ -113,8 +113,11 @@ RUN set -eux; \
 ARG BOX_COUNTRY=auto
 ARG BOX_TZ=auto
 ARG BOX_LANG=auto
-RUN . /usr/local/lib/region.sh && \
-    region_compute_profile "${BOX_COUNTRY}" "${BOX_TZ}" "${BOX_LANG}" && \
-    region_apply_system
+RUN /bin/bash -o pipefail -c ' \
+    set -e; \
+    . /usr/local/lib/region.sh; \
+    region_compute_profile "${BOX_COUNTRY}" "${BOX_TZ}" "${BOX_LANG}"; \
+    region_apply_system \
+    '
 
 LABEL org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0 AND LicenseRef-CCBox-No-AI-Training-1.0"
