@@ -12,4 +12,5 @@
 | og.jpg | 1200×675 | 分享链接时的预览图 |
 | avatar.png | 256×256 | 主页导航栏图标 |
 | apple-touch-icon.png | 180×180 | iOS 主屏图标 |
+| cc-box-icon.png | 1024×1024 | macOS 桌面 App 图标源图（圆角透明，含阴影） |
 | favicon.ico | 16–64 | 浏览器标签页图标 |

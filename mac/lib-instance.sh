@@ -703,13 +703,13 @@ start_instance() {
 }
 
 # ---------- 桌面图标 ----------
-# 第一次启动成功后，在桌面放一个「cc-box」小程序，双击直接用 Chrome 的独立窗口打开桌面网页
+# 第一次启动成功后，在桌面放一个「CC」小程序，双击直接用 Chrome 的独立窗口打开桌面网页
 # （Docker Desktop 开机自启、容器常驻后台，所以不经过脚本）。端口变了会自动更新；
 # 用户自己删掉后不再放回（默认实例的 .env 里记 DESKTOP_SHORTCUT=1）；作者自用时不放。
 # shellcheck disable=SC2016  # 生成的小程序里 $URL 要原样保留
 desktop_app_script() {
   printf '%s\n' '#!/bin/bash' \
-    '# cc-box 桌面图标（由 mac/start.command 生成）：打开前先静默校验出口 IP，未变时直接用独立窗口打开，变化或异常时弹窗确认' \
+    '# CC 桌面图标（由 mac/start.command 生成）：打开前先静默校验出口 IP，未变时直接用独立窗口打开，变化或异常时弹窗确认' \
     "URL='$1'" \
     "REPO='$2'" \
     'if [ -f "$REPO/.env" ] && [ -f "$REPO/proxy/sing-box.json" ]; then' \
@@ -730,7 +730,7 @@ desktop_app_script() {
     '    bad_msg="未能通过代理（${host}:${port}）探测到当前出口 IP，代理软件可能未启动。"' \
     '  fi' \
     '  if [ -n "$bad_msg" ]; then' \
-    '    btn="$(osascript -e "button returned of (display dialog \"${bad_msg}\n\n是否接受风险继续打开？\" with title \"cc-box 出口 IP 安全拦截\" buttons {\"阻断并取消\", \"接受风险打开\"} default button 1 with icon caution)" 2>/dev/null || echo "阻断并取消")"' \
+    '    btn="$(osascript -e "button returned of (display dialog \"${bad_msg}\n\n是否接受风险继续打开？\" with title \"CC 出口 IP 安全拦截\" buttons {\"阻断并取消\", \"接受风险打开\"} default button 1 with icon caution)" 2>/dev/null || echo "阻断并取消")"' \
     '    if [ "$btn" != "接受风险打开" ]; then' \
     '      (cd "$REPO" && docker compose stop desktop >/dev/null 2>&1 || true)' \
     '      exit 0' \
@@ -746,18 +746,44 @@ desktop_app_script() {
     'else open "$URL"; fi'
 }
 
+# 从圆角透明源图生成完整的多尺寸 iconset（含 Retina @2x），再写入 .app
+build_desktop_icon() {
+  local app="$1" src="docs/assets/cc-box-icon.png" tmp s rc
+  [ -r "$src" ] || return 1
+  tmp="$(mktemp -d)" || return 1
+  mkdir -p "$tmp/cc-box.iconset" "$app/Contents/Resources" || { rm -rf "$tmp"; return 1; }
+  for s in 16 32 128 256 512; do
+    sips -z "$s" "$s" "$src" --out "$tmp/cc-box.iconset/icon_${s}x${s}.png" >/dev/null 2>&1 || { rm -rf "$tmp"; return 1; }
+    sips -z "$((s*2))" "$((s*2))" "$src" --out "$tmp/cc-box.iconset/icon_${s}x${s}@2x.png" >/dev/null 2>&1 || { rm -rf "$tmp"; return 1; }
+  done
+  iconutil -c icns "$tmp/cc-box.iconset" -o "$app/Contents/Resources/cc-box.icns" >/dev/null 2>&1
+  rc=$?
+  rm -rf "$tmp"
+  return "$rc"
+}
+
 ensure_desktop_app() {
-  local app="$HOME/Desktop/cc-box.app" exe port want img saved="$ENV_FILE" isnew=1
+  local app="$HOME/Desktop/CC.app" exe port want saved="$ENV_FILE" isnew=1 legacy_app="$HOME/Desktop/cc-box.app" migrated=0
   [ -d "$HOME/Desktop" ] || return 0
   if is_author; then return 0; fi
+  if [ -d "$legacy_app" ] && [ -f "$legacy_app/Contents/MacOS/cc-box" ]; then
+    rm -rf "$legacy_app"
+    migrated=1
+  fi
   exe="$app/Contents/MacOS/cc-box"
   ENV_FILE=.env
   port="$(get_env DESKTOP_PORT)"
   want="$(desktop_app_script "http://127.0.0.1:${port:-3000}" "$PWD")"
   if [ -d "$app" ]; then
     isnew=0
-    if [ "$(cat "$exe" 2>/dev/null)" = "$want" ]; then ENV_FILE="$saved"; return 0; fi
-  elif [ -n "$(get_env DESKTOP_SHORTCUT)" ]; then
+    if [ "$(cat "$exe" 2>/dev/null)" = "$want" ]; then
+      if [ ! -f "$app/Contents/Resources/cc-box.icns" ] || [ docs/assets/cc-box-icon.png -nt "$app/Contents/Resources/cc-box.icns" ]; then
+        build_desktop_icon "$app" || true
+        touch "$app"
+      fi
+      ENV_FILE="$saved"; return 0
+    fi
+  elif [ -n "$(get_env DESKTOP_SHORTCUT)" ] && [ "$migrated" = 0 ]; then
     ENV_FILE="$saved"; return 0
   fi
   rm -rf "$app"
@@ -767,8 +793,8 @@ ensure_desktop_app() {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>cc-box</string>
-  <key>CFBundleDisplayName</key><string>cc-box</string>
+  <key>CFBundleName</key><string>CC</string>
+  <key>CFBundleDisplayName</key><string>CC</string>
   <key>CFBundleIdentifier</key><string>local.ccbox.launcher</string>
   <key>CFBundleExecutable</key><string>cc-box</string>
   <key>CFBundleIconFile</key><string>cc-box</string>
@@ -780,14 +806,10 @@ ensure_desktop_app() {
 EOS
   printf '%s\n' "$want" > "$exe"
   chmod 755 "$exe"
-  # 图标：sips 不能直接把 180px 的 PNG 转成 icns，先放大到 256px 再转
-  img="$(mktemp -d)"
-  sips -z 256 256 docs/assets/apple-touch-icon.png --out "$img/icon.png" >/dev/null 2>&1 \
-    && sips -s format icns "$img/icon.png" --out "$app/Contents/Resources/cc-box.icns" >/dev/null 2>&1 || true
-  rm -rf "$img"
+  build_desktop_icon "$app" || true
   touch "$app"
   set_env DESKTOP_SHORTCUT 1
   ENV_FILE="$saved"
-  if [ "$isnew" = 1 ]; then echo "已在桌面放了「cc-box」图标，以后双击它就能直接打开。"; fi
+  if [ "$isnew" = 1 ]; then echo "已在桌面放了「CC」图标，以后双击它就能直接打开。"; fi
   return 0
 }
