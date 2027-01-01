@@ -1,4 +1,4 @@
-# GoldCage 桌面镜像：Debian + XFCE 桌面（Selkies 串流，浏览器访问）
+# cc-box 桌面镜像：Debian + XFCE 桌面（Selkies 串流，浏览器访问）
 # 预装：Claude 桌面版（官方 apt 源）、Google Chrome（arm64 无官方包时退回 Chromium）、
 #       中文字体、fcitx5（已安装，默认不启动）、gnome-keyring（保存 Claude 登录状态）、ssh 客户端、keysync 输入法模块
 ARG BASE_IMAGE=lscr.io/linuxserver/webtop:debian-xfce
@@ -96,7 +96,7 @@ RUN find /custom-cont-init.d /usr/local/bin /defaults/startwm.sh /opt/claude-vm-
 
 # 网页客户端的两份副本（40-notice 启动时选用其中一份）：
 # - web-fixed：在页面最前面固定像素密度，浏览器拖到不同显示器上时，远程桌面的分辨率和界面大小保持不变
-# - web-notice：web-fixed 再加上顶部署名条（GoldCage · jidouqie · 抖音「吉豆茄」），作者模式之外使用
+# - web-notice：web-fixed 再加上顶部署名条（cc-box · jidouqie · 抖音「吉豆茄」），作者模式之外使用
 # 交互式终端的署名：bash.bashrc 读取 /etc/profile.d/zz-notice.sh（启用时才存在）
 RUN set -eux; \
     cp -a /usr/share/selkies/web /usr/share/selkies/web-fixed; \

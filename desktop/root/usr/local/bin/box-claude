@@ -44,9 +44,9 @@ if [ "${1:-}" = "--shell" ]; then
 fi
 
 if [ ! -x /config/.local/bin/claude ]; then
-  echo "[GoldCage] 首次运行正在安装官方 Claude Code..." >&2
+  echo "[cc-box] 首次运行正在安装官方 Claude Code..." >&2
   curl -fsSL https://claude.ai/install.sh | bash || {
-    echo "[GoldCage] Claude Code 安装失败，请检查代理连通性后重试" >&2
+    echo "[cc-box] Claude Code 安装失败，请检查代理连通性后重试" >&2
     exit 1
   }
 fi

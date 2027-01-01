@@ -1,5 +1,5 @@
 #!/bin/bash
-# box-hostrun-setup：在 GoldCage Docker 容器内一键对接物理宿主机（支持 macOS / Windows / Linux，基于 claude-vm-hostrun）。
+# box-hostrun-setup：在 cc-box Docker 容器内一键对接物理宿主机（支持 macOS / Windows / Linux，基于 claude-vm-hostrun）。
 # 用法：
 #   box-hostrun-setup --host-user <宿主机用户名> [--host-ip host.docker.internal] [--map /workspace/code=/path/or/D:/code] [--keychain on|off]
 #   box-hostrun-setup --print-pubkey [--vm-name <实例名>]

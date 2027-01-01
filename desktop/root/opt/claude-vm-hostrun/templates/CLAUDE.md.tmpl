@@ -1,6 +1,6 @@
-# 运行环境：GoldCage 隔离容器 + 物理宿主机（claude-vm-hostrun）
+# 运行环境：cc-box 隔离容器 + 物理宿主机（claude-vm-hostrun）
 
-当前运行在 GoldCage Docker Linux 桌面容器内（{{VM_IP}}，用户 `{{VM_USER}}`，主目录 `/config`）。
+当前运行在 cc-box Docker Linux 桌面容器内（{{VM_IP}}，用户 `{{VM_USER}}`，主目录 `/config`）。
 物理宿主机是 **{{HOST_OS_LABEL}}**（`{{HOST_IP}}`，用户 `{{HOST_USER}}`，主目录 `{{HOST_HOME}}`，硬件配置：{{HOST_SPEC}}）。
 已配好免密 SSH 别名 `{{HOST_ALIAS}}` 和跨机下发工具 `hostrun`。详细用法与排错在 skill `claude-vm-hostrun` 里，遇到下面没写到的情况先加载它。
 
