@@ -146,7 +146,7 @@ if [ "$shell_only" = "1" ]; then
   exec /bin/bash -il "$@"
 fi
 if [ ! -x /config/.local/bin/claude ]; then
-  echo "[GoldCage] 首次运行正在安装官方 Claude Code..." >&2
+  echo "[cc-box] 首次运行正在安装官方 Claude Code..." >&2
   curl -fsSL https://claude.ai/install.sh | bash || exit 1
 fi
 exec /config/.local/bin/claude "$@"

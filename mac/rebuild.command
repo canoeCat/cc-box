@@ -1,7 +1,7 @@
 #!/bin/bash
 # 双击：先备份数据，再用最新的 Dockerfile 重建桌面容器（改过 desktop/ 下的文件后用）。
 # 登录状态、Chrome 资料、Claude Code 都在数据卷里，重建不会丢；为保险起见，重建前先把数据卷打包备份到
-# ~/goldcage-backups/。新容器起不来时自动换回重建前的镜像。
+# ~/cc-box-backups/。新容器起不来时自动换回重建前的镜像。
 #
 #   rebuild.command                正式执行（桌面会重启，所有窗口关闭）；有多套实例时会让你选
 #   rebuild.command --check        只检查，不停容器、不重建
@@ -27,17 +27,17 @@ if [ "${CHECK}" = 1 ]; then
 else
   check_and_lock_region_ip
 fi
-BAK_DIR="${HOME}/goldcage-backups"
+BAK_DIR="${HOME}/cc-box-backups"
 VOL="$(get_env DATA_VOLUME)"; VOL="${VOL:-claudebox-home}"
-IMG="$(get_env DESKTOP_IMAGE)"; IMG="${IMG:-goldcage-desktop:latest}"
+IMG="$(get_env DESKTOP_IMAGE)"; IMG="${IMG:-cc-box-desktop:latest}"
 PREV="${IMG%%:*}:previous"
 PORT="$(get_env DESKTOP_PORT)"; PORT="${PORT:-3000}"
 DATA_DIR="$(get_env DATA_DIR)"
 
-# 改名前（ClaudeBox）的默认实例属于 compose 项目 claudebox：把它当作"当前这套"来停止、备份，重建前再移除。
+# 改名前的旧默认实例可能属于 compose 项目 goldcage（较新）或 claudebox（更早）：把它当作"当前这套"来停止、备份，重建前再移除。
 LEGACY=0; legacy_running && LEGACY=1
-cur() { if [ "${LEGACY}" = 1 ]; then docker compose -p claudebox --env-file "${ENV_FILE}" "$@"; else dc "$@"; fi; }
-[ "${LEGACY}" = 1 ] && log "发现改名前的旧容器（项目 claudebox），会在重建时迁移到新项目 ${PROJECT}（数据卷不变）"
+cur() { if [ "${LEGACY}" = 1 ]; then docker compose -p "${LEGACY_PROJECT}" --env-file "${ENV_FILE}" "$@"; else dc "$@"; fi; }
+[ "${LEGACY}" = 1 ] && log "发现改名前的旧容器（项目 ${LEGACY_PROJECT}），会在重建时迁移到新项目 ${PROJECT}（数据卷不变）"
 
 # 构建前先给当前容器用的镜像打上 :previous 标签，用于回滚。
 # Docker 的 containerd 镜像存储里，镜像一旦失去标签就查不到了，所以必须在构建（标签被移走）之前打。

@@ -1,5 +1,5 @@
 #!/bin/bash
-# 双击启动 GoldCage（Mac）。有多套实例时会让你选择启动哪一套，或全部启动。
+# 双击启动 cc-box（Mac）。有多套实例时会让你选择启动哪一套，或全部启动。
 # 命令行与 AI 自动部署用法：
 #   mac/start.command [实例名]                         启动指定实例（NO_BROWSER=1 时不自动打开浏览器）
 #   mac/start.command --auto [--proxy 端口或IP:端口]   非交互全自动部署/启动（自动探测本机代理端口、对齐地区时区、挂载目录并打通 hostrun）

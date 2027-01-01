@@ -1,4 +1,4 @@
-﻿# GoldCage Windows 控制脚本（由 start.bat / config.bat / rebuild.bat / hostrun.bat / claude.bat 调用）
+﻿# cc-box Windows 控制脚本（由 start.bat / config.bat / rebuild.bat / hostrun.bat / claude.bat 调用）
 #   -Action start  ：已在运行就直接检查宿主机互通并打开窗口；否则启动（首次自动配置共享目录并打通宿主机 SSH / hostrun）
 #   -Action claude ：直接在本机原生终端启动容器内的官方 Claude Code CLI（无需打开网页远程桌面）
 #   -Action shell  ：直接在本机原生终端进入容器内清洗过环境变量的交互式 bash
@@ -476,8 +476,8 @@ function Ensure-Hostrun([bool]$Force) {
     }
 
     if ($needElev) {
-        $statusFile = Join-Path $env:TEMP "goldcage-sshd-status-$PID.txt"
-        $elevScript = Join-Path $env:TEMP "goldcage-sshd-setup-$PID.ps1"
+        $statusFile = Join-Path $env:TEMP "cc-box-sshd-status-$PID.txt"
+        $elevScript = Join-Path $env:TEMP "cc-box-sshd-setup-$PID.ps1"
         Remove-Item -LiteralPath $statusFile, $elevScript -Force -ErrorAction SilentlyContinue
         $qPub = $pub.Replace("'", "''")
         $qStatus = $statusFile.Replace("'", "''")
@@ -519,11 +519,11 @@ try {
     if (`$fw) {
         Enable-NetFirewallRule -Name 'OpenSSH-Server-In-TCP' -ErrorAction SilentlyContinue | Out-Null
     }
-    `$gcFw = Get-NetFirewallRule -Name 'GoldCage-OpenSSH-In-TCP' -ErrorAction SilentlyContinue
+    `$gcFw = Get-NetFirewallRule -Name 'cc-box-OpenSSH-In-TCP' -ErrorAction SilentlyContinue
     if (-not `$gcFw) {
-        New-NetFirewallRule -Name 'GoldCage-OpenSSH-In-TCP' -DisplayName 'GoldCage OpenSSH Server (sshd)' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22 -ErrorAction SilentlyContinue | Out-Null
+        New-NetFirewallRule -Name 'cc-box-OpenSSH-In-TCP' -DisplayName 'cc-box OpenSSH Server (sshd)' -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22 -ErrorAction SilentlyContinue | Out-Null
     } else {
-        Enable-NetFirewallRule -Name 'GoldCage-OpenSSH-In-TCP' -ErrorAction SilentlyContinue | Out-Null
+        Enable-NetFirewallRule -Name 'cc-box-OpenSSH-In-TCP' -ErrorAction SilentlyContinue | Out-Null
     }
 
     # Windows 默认 sshd_config 对管理员组用户强制读取 C:\ProgramData\ssh\administrators_authorized_keys，
@@ -670,7 +670,7 @@ function Open-Desktop([string]$url) {
     } else { Start-Process $url }
 }
 
-# 桌面图标「GoldCage 金丝笼」：第一次启动成功后放一个，双击直接用浏览器的独立窗口打开桌面网页
+# 桌面图标「cc-box」：第一次启动成功后放一个，双击直接用浏览器的独立窗口打开桌面网页
 # （Docker Desktop 开机自启、容器常驻后台，所以不经过脚本）。项目搬家、端口或浏览器变了会自动更新；
 # 用户自己删掉后不再放回（.env 里记 DESKTOP_SHORTCUT=1）；作者自用时不放
 function Update-DesktopShortcut([string]$url) {
@@ -680,7 +680,7 @@ function Update-DesktopShortcut([string]$url) {
         if (-not (Test-Path -LiteralPath $startBat)) { return }
         $desk = [Environment]::GetFolderPath('Desktop')
         if (-not $desk) { return }
-        $lnk = Join-Path $desk 'GoldCage 金丝笼.lnk'
+        $lnk = Join-Path $desk 'cc-box.lnk'
         $icon = Join-Path $Root 'docs\assets\favicon.ico'
         $browser = Get-Browser
         if (Test-Path -LiteralPath $icon) { $iconLoc = "$icon,0" } elseif ($browser) { $iconLoc = "$browser,0" } else { $iconLoc = "$env:SystemRoot\System32\shell32.dll,14" }
@@ -697,10 +697,10 @@ function Update-DesktopShortcut([string]$url) {
         $s.Arguments = ''
         $s.WorkingDirectory = $Root
         $s.IconLocation = $iconLoc
-        $s.Description = '打开 GoldCage 隔离桌面'
+        $s.Description = '打开 cc-box 隔离桌面'
         $s.Save()
         Set-EnvValue 'DESKTOP_SHORTCUT' '1'
-        if ($isNew) { Write-Host "已在桌面放了「GoldCage 金丝笼」图标，以后双击它就能直接打开。" -ForegroundColor Green }
+        if ($isNew) { Write-Host "已在桌面放了「cc-box」图标，以后双击它就能直接打开。" -ForegroundColor Green }
     } catch { }
 }
 
@@ -814,7 +814,7 @@ function Start-Box([bool]$OpenBrowser = $true) {
     }
     Test-AndLockRegionIp
     # 平时直接用本机已有的镜像启动，不检查更新（更新镜像请双击 windows\rebuild.bat）；只有第一次没有镜像时才构建
-    $img = Get-EnvValue 'DESKTOP_IMAGE'; if (-not $img) { $img = 'goldcage-desktop:latest' }
+    $img = Get-EnvValue 'DESKTOP_IMAGE'; if (-not $img) { $img = 'cc-box-desktop:latest' }
     docker image inspect $img *> $null
     if ($LASTEXITCODE -ne 0) {
         Write-Host "第一次运行要下载并构建桌面镜像（约 6 GB），通常需要 10–30 分钟，请不要关闭这个窗口。" -ForegroundColor Yellow
@@ -827,9 +827,11 @@ function Start-Box([bool]$OpenBrowser = $true) {
     Invoke-Compose run --rm --no-deps -T --entrypoint test desktop -d /sys/devices/virtual/dmi/id *> $null
     if ($LASTEXITCODE -eq 0) { Copy-Item (Join-Path $Root 'compose.dmi.yaml') (Join-Path $Root 'compose.override.yaml') -Force }
 
-    # 项目改名前（ClaudeBox）的旧容器属于 compose 项目 claudebox：先移除，否则会抢同一个端口（数据卷保留）
-    $legacy = docker ps -aq --filter label=com.docker.compose.project=claudebox
-    if ($legacy) { docker compose -p claudebox down *> $null }
+    # 改名前的旧容器可能属于 compose 项目 goldcage 或更早的 claudebox：先移除，否则会抢同一个端口（数据卷保留）
+    foreach ($legacyProject in @('goldcage', 'claudebox')) {
+        $legacy = docker ps -aq --filter "label=com.docker.compose.project=$legacyProject"
+        if ($legacy) { docker compose -p $legacyProject down *> $null }
+    }
 
     Invoke-Compose up -d
     if ($LASTEXITCODE -ne 0) { Fail "启动失败，请根据上面的报错排查，或附上这段输出到项目 Issue 反馈" }
@@ -848,15 +850,15 @@ function Start-Box([bool]$OpenBrowser = $true) {
     Ensure-Hostrun $false
     if ($OpenBrowser) {
         Open-Desktop $url
-        Write-Host "GoldCage 已启动：$url（建议用 Chrome 或 Edge 打开，剪贴板才能双向使用）" -ForegroundColor Green
+        Write-Host "cc-box 已启动：$url（建议用 Chrome 或 Edge 打开，剪贴板才能双向使用）" -ForegroundColor Green
         Update-DesktopShortcut $url
     }
-    # 署名声明：GoldCage 由 jidouqie 免费提供（抖音「吉豆茄」）；作者自用（LICENSE_KEY 哈希匹配）时不显示
+    # 署名声明：cc-box 基于 jidouqie 的 GoldCage，保留原作者署名（抖音「吉豆茄」）；作者自用（LICENSE_KEY 哈希匹配）时不显示
     if (-not (Test-AuthorMode)) {
         Write-Host ""
-        Write-Host " GoldCage 金丝笼（Windows 测试版）· 免费、源码公开的 Claude 隔离桌面方案" -ForegroundColor Yellow
+        Write-Host " cc-box（Windows 测试版）· 免费、源码公开的 Claude 隔离桌面方案" -ForegroundColor Yellow
         Write-Host " 作者 jidouqie · X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」" -ForegroundColor Yellow
-        Write-Host " 源码：https://github.com/jidouqie/goldcage" -ForegroundColor Yellow
+        Write-Host " 源码：https://github.com/canoeCat/cc-box" -ForegroundColor Yellow
     }
     if ($OpenBrowser) { Start-Sleep -Seconds 5 }
 }
@@ -912,7 +914,7 @@ if ((-not (Test-Path -LiteralPath $SingBox) -and (Test-Path -LiteralPath $SingBo
                 }
             }
             if ($port -le 0) {
-                Fail "自动探测未找到可用的本机 SOCKS5 混合代理端口。请确认代理软件已开启，或向用户询问端口后重跑：powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\goldcage.ps1 -Action start -Auto -Proxy <端口或IP:端口>"
+                Fail "自动探测未找到可用的本机 SOCKS5 混合代理端口。请确认代理软件已开启，或向用户询问端口后重跑：powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\cc-box.ps1 -Action start -Auto -Proxy <端口或IP:端口>"
             }
         }
     } else {
@@ -960,7 +962,7 @@ if ($Action -in @('claude', 'shell')) {
         if ($st -eq 'true') { $running = $true }
     }
     if (-not $running) {
-        Write-Host "GoldCage 当前未运行，正在后台启动（不打开网页桌面）..." -ForegroundColor Cyan
+        Write-Host "cc-box 当前未运行，正在后台启动（不打开网页桌面）..." -ForegroundColor Cyan
         Start-Box $false
     } else {
         Test-AndLockRegionIp
@@ -1037,7 +1039,7 @@ if ($Action -in @('claude', 'shell')) {
         'if [ -d "$target_cwd" ]; then cd "$target_cwd" || cd /config; else cd /config; fi',
         'if [ "$shell_only" = "1" ]; then exec /bin/bash -il "$@"; fi',
         'if [ ! -x /config/.local/bin/claude ]; then',
-        '  echo "[GoldCage] 首次运行正在安装官方 Claude Code..." >&2',
+        '  echo "[cc-box] 首次运行正在安装官方 Claude Code..." >&2',
         '  curl -fsSL https://claude.ai/install.sh | bash || exit 1',
         'fi',
         'exec /config/.local/bin/claude "$@"'
@@ -1078,7 +1080,7 @@ if ($Action -eq 'start') {
     try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 $url | Out-Null; $up = $true } catch { }
     if ($up) {
         Test-AndLockRegionIp
-        Write-Host "GoldCage 已在运行：$url" -ForegroundColor Green
+        Write-Host "cc-box 已在运行：$url" -ForegroundColor Green
         Ensure-Hostrun $false
         if (-not $Auto) {
             Open-Desktop $url
@@ -1104,12 +1106,12 @@ if ($Action -eq 'config') {
     Setup-Dirs $true
     Write-Host ""
     Write-Host "提示：如果改动了「用户数据目录（DATA_DIR）」，之前的登录状态不会自动搬过去；仅修改共享目录不影响登录状态。"
-    $yn = Read-Host "现在重启 GoldCage 让新配置生效？(Y/n)"
+    $yn = Read-Host "现在重启 cc-box 让新配置生效？(Y/n)"
     if ($yn -match '^[nN]') { exit 0 }
     Invoke-Compose down *> $null
 }
 Start-Box (-not $Auto)
 if ($Auto) {
     $port = Get-EnvValue 'DESKTOP_PORT'; if (-not $port) { $port = '3000' }
-    Write-Host "GoldCage 自动部署完成：http://127.0.0.1:$port" -ForegroundColor Green
+    Write-Host "cc-box 自动部署完成：http://127.0.0.1:$port" -ForegroundColor Green
 }

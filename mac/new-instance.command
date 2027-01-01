@@ -1,5 +1,5 @@
 #!/bin/bash
-# 双击新建一套 GoldCage 并启动：独立的端口、数据卷（可以登录另一个账号）、主机名、硬件身份和上游代理。
+# 双击新建一套 cc-box 并启动：独立的端口、数据卷（可以登录另一个账号）、主机名、硬件身份和上游代理。
 # 也可以在终端里指定名字：mac/new-instance.command work
 cd "$(dirname "$0")/.." || exit 1
 # shellcheck source=lib-instance.sh

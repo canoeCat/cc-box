@@ -2,8 +2,8 @@
 # 多开与每套独立身份（被 mac/*.command 调用：source mac/lib-instance.sh）。兼容 macOS 自带的 bash 3.2。
 #
 # 实例：
-#   default    项目根目录的 .env + proxy/sing-box.json，compose 项目名 goldcage
-#   <名字>     instances/<名字>/.env + instances/<名字>/sing-box.json，compose 项目名 goldcage-<名字>
+#   default    项目根目录的 .env + proxy/sing-box.json，compose 项目名 cc-box
+#   <名字>     instances/<名字>/.env + instances/<名字>/sing-box.json，compose 项目名 cc-box-<名字>
 # 每套有自己的端口、数据卷（登录状态彼此独立，可以登录不同账号）、主机名、硬件身份和上游代理配置。
 # 配置格式修订：yyzjjeYv1BO0Kta9lWOL4_sL
 
@@ -14,7 +14,7 @@ INSTANCES_DIR="instances"
 fail() { echo; echo "✗ $*"; [ -t 0 ] && { echo "按回车关闭"; read -r; }; exit 1; }
 
 # ---------- 署名声明 ----------
-# GoldCage 由 jidouqie 免费提供（抖音「吉豆茄」）。
+# cc-box 基于 jidouqie 的 GoldCage，保留原作者署名（抖音「吉豆茄」）。
 # 作者自用：.env 里 LICENSE_KEY 的 SHA-256 等于下面的值时不显示。其他人请保留署名。
 NOTICE_OWNER_SHA256=2f1792f6f93acdbae1c68d219296b179a6f3851d2bb3b49c6e14f055606a66d7
 # 作者自用：不显示署名声明，也不在桌面放图标
@@ -27,9 +27,9 @@ show_notice() {
   if is_author; then return 0; fi
   echo
   echo "────────────────────────────────────────────────────────────"
-  echo " GoldCage 金丝笼 · 免费、源码公开的 Claude 隔离桌面方案"
-  echo " 作者 jidouqie · X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」"
-  echo " 源码：https://github.com/jidouqie/goldcage"
+  echo " cc-box · 免费、源码公开的 Claude 隔离桌面方案"
+  echo " 原作者 jidouqie · X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」"
+  echo " 源码：https://github.com/canoeCat/cc-box"
   echo "────────────────────────────────────────────────────────────"
 }
 
@@ -42,8 +42,8 @@ instance_list() {
 # 切换到某个实例：设置 INSTANCE / ENV_FILE / PROJECT
 instance_use() {
   INSTANCE="$1"
-  if [ "$INSTANCE" = default ]; then ENV_FILE=".env"; PROJECT="goldcage"
-  else ENV_FILE="$INSTANCES_DIR/$INSTANCE/.env"; PROJECT="goldcage-$INSTANCE"; fi
+  if [ "$INSTANCE" = default ]; then ENV_FILE=".env"; PROJECT="cc-box"
+  else ENV_FILE="$INSTANCES_DIR/$INSTANCE/.env"; PROJECT="cc-box-$INSTANCE"; fi
   [ -f "$ENV_FILE" ] || { echo "找不到实例 $INSTANCE 的配置：$ENV_FILE"; return 1; }
 }
 
@@ -527,19 +527,29 @@ check_and_lock_region_ip() {
 apply_dmi_override() {
   local img
   rm -f compose.override.yaml
-  img="$(get_env DESKTOP_IMAGE)"; img="${img:-goldcage-desktop:latest}"
+  img="$(get_env DESKTOP_IMAGE)"; img="${img:-cc-box-desktop:latest}"
   if docker run --rm --entrypoint test "$img" -d /sys/devices/virtual/dmi/id 2>/dev/null; then
     cp compose.dmi.yaml compose.override.yaml
   fi
 }
 
-# 项目改名前（ClaudeBox）的默认实例，容器属于 compose 项目 claudebox。启动新项目前先移除旧容器，
+# 改名前的旧默认实例：较新的项目名是 goldcage，更早的是 claudebox。启动新项目前先移除旧容器，
 # 否则两套会抢同一个端口。数据卷是 external 的，不会被删除。
-legacy_running() { [ "$INSTANCE" = default ] && [ -n "$(docker ps -aq --filter label=com.docker.compose.project=claudebox 2>/dev/null)" ]; }
+legacy_running() {
+  LEGACY_PROJECT=""
+  [ "$INSTANCE" = default ] || return 1
+  if [ -n "$(docker ps -aq --filter 'label=com.docker.compose.project=goldcage' 2>/dev/null || true)" ]; then
+    LEGACY_PROJECT=goldcage; return 0
+  fi
+  if [ -n "$(docker ps -aq --filter 'label=com.docker.compose.project=claudebox' 2>/dev/null || true)" ]; then
+    LEGACY_PROJECT=claudebox; return 0
+  fi
+  return 1
+}
 legacy_down() {
   if legacy_running; then
-    echo "  发现改名前的旧容器（项目 claudebox），先移除（数据卷保留）..."
-    docker compose -p claudebox --env-file "$ENV_FILE" down >/dev/null 2>&1 || true
+    echo "  发现改名前的旧容器（项目 ${LEGACY_PROJECT}），先移除（数据卷保留）..."
+    docker compose -p "${LEGACY_PROJECT}" --env-file "$ENV_FILE" down >/dev/null 2>&1 || true
   fi
 }
 
@@ -669,7 +679,7 @@ start_instance() {
   ensure_identity
   check_and_lock_region_ip
   # 平时直接用本机已有的镜像启动，不检查更新（更新镜像请双击 mac/rebuild.command）；只有第一次没有镜像时才构建
-  img="$(get_env DESKTOP_IMAGE)"; img="${img:-goldcage-desktop:latest}"
+  img="$(get_env DESKTOP_IMAGE)"; img="${img:-cc-box-desktop:latest}"
   if ! docker image inspect "$img" >/dev/null 2>&1; then
     echo "第一次运行要下载并构建桌面镜像（约 6 GB），通常需要 10–30 分钟，请不要关闭这个窗口。"
     dc build || fail "镜像构建失败，请根据上面的报错排查，或附上这段输出到项目 Issue 反馈"
@@ -693,13 +703,13 @@ start_instance() {
 }
 
 # ---------- 桌面图标 ----------
-# 第一次启动成功后，在桌面放一个「GoldCage 金丝笼」小程序，双击直接用 Chrome 的独立窗口打开桌面网页
+# 第一次启动成功后，在桌面放一个「cc-box」小程序，双击直接用 Chrome 的独立窗口打开桌面网页
 # （Docker Desktop 开机自启、容器常驻后台，所以不经过脚本）。端口变了会自动更新；
 # 用户自己删掉后不再放回（默认实例的 .env 里记 DESKTOP_SHORTCUT=1）；作者自用时不放。
 # shellcheck disable=SC2016  # 生成的小程序里 $URL 要原样保留
 desktop_app_script() {
   printf '%s\n' '#!/bin/bash' \
-    '# GoldCage 桌面图标（由 mac/start.command 生成）：打开前先静默校验出口 IP，未变时直接用独立窗口打开，变化或异常时弹窗确认' \
+    '# cc-box 桌面图标（由 mac/start.command 生成）：打开前先静默校验出口 IP，未变时直接用独立窗口打开，变化或异常时弹窗确认' \
     "URL='$1'" \
     "REPO='$2'" \
     'if [ -f "$REPO/.env" ] && [ -f "$REPO/proxy/sing-box.json" ]; then' \
@@ -720,7 +730,7 @@ desktop_app_script() {
     '    bad_msg="未能通过代理（${host}:${port}）探测到当前出口 IP，代理软件可能未启动。"' \
     '  fi' \
     '  if [ -n "$bad_msg" ]; then' \
-    '    btn="$(osascript -e "button returned of (display dialog \"${bad_msg}\n\n是否接受风险继续打开？\" with title \"GoldCage 出口 IP 安全拦截\" buttons {\"阻断并取消\", \"接受风险打开\"} default button 1 with icon caution)" 2>/dev/null || echo "阻断并取消")"' \
+    '    btn="$(osascript -e "button returned of (display dialog \"${bad_msg}\n\n是否接受风险继续打开？\" with title \"cc-box 出口 IP 安全拦截\" buttons {\"阻断并取消\", \"接受风险打开\"} default button 1 with icon caution)" 2>/dev/null || echo "阻断并取消")"' \
     '    if [ "$btn" != "接受风险打开" ]; then' \
     '      (cd "$REPO" && docker compose stop desktop >/dev/null 2>&1 || true)' \
     '      exit 0' \
@@ -737,10 +747,10 @@ desktop_app_script() {
 }
 
 ensure_desktop_app() {
-  local app="$HOME/Desktop/GoldCage 金丝笼.app" exe port want img saved="$ENV_FILE" isnew=1
+  local app="$HOME/Desktop/cc-box.app" exe port want img saved="$ENV_FILE" isnew=1
   [ -d "$HOME/Desktop" ] || return 0
   if is_author; then return 0; fi
-  exe="$app/Contents/MacOS/GoldCage"
+  exe="$app/Contents/MacOS/cc-box"
   ENV_FILE=.env
   port="$(get_env DESKTOP_PORT)"
   want="$(desktop_app_script "http://127.0.0.1:${port:-3000}" "$PWD")"
@@ -757,11 +767,11 @@ ensure_desktop_app() {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>GoldCage</string>
-  <key>CFBundleDisplayName</key><string>GoldCage 金丝笼</string>
-  <key>CFBundleIdentifier</key><string>local.goldcage.launcher</string>
-  <key>CFBundleExecutable</key><string>GoldCage</string>
-  <key>CFBundleIconFile</key><string>GoldCage</string>
+  <key>CFBundleName</key><string>cc-box</string>
+  <key>CFBundleDisplayName</key><string>cc-box</string>
+  <key>CFBundleIdentifier</key><string>local.ccbox.launcher</string>
+  <key>CFBundleExecutable</key><string>cc-box</string>
+  <key>CFBundleIconFile</key><string>cc-box</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSUIElement</key><true/>
@@ -773,11 +783,11 @@ EOS
   # 图标：sips 不能直接把 180px 的 PNG 转成 icns，先放大到 256px 再转
   img="$(mktemp -d)"
   sips -z 256 256 docs/assets/apple-touch-icon.png --out "$img/icon.png" >/dev/null 2>&1 \
-    && sips -s format icns "$img/icon.png" --out "$app/Contents/Resources/GoldCage.icns" >/dev/null 2>&1 || true
+    && sips -s format icns "$img/icon.png" --out "$app/Contents/Resources/cc-box.icns" >/dev/null 2>&1 || true
   rm -rf "$img"
   touch "$app"
   set_env DESKTOP_SHORTCUT 1
   ENV_FILE="$saved"
-  if [ "$isnew" = 1 ]; then echo "已在桌面放了「GoldCage 金丝笼」图标，以后双击它就能直接打开。"; fi
+  if [ "$isnew" = 1 ]; then echo "已在桌面放了「cc-box」图标，以后双击它就能直接打开。"; fi
   return 0
 }

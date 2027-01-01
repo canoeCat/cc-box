@@ -1,14 +1,14 @@
-# GoldCage —— 隔离的 Claude 桌面工作环境
+# cc-box —— 隔离的 Claude 桌面工作环境
 # Linux 桌面 + Claude 桌面版 + Claude Code + Chrome，在本机浏览器里打开使用。
 # sudo 免密开放；容器没有 SYS_ADMIN / NET_ADMIN 能力，sudo 也卸不掉伪造的机器信息。
 #
 # 多开：同一份 compose.yaml 可以起多套，每套用自己的 env 文件和 compose 项目名，例如
-#   docker compose -p goldcage-work --env-file instances/work/.env up -d
+#   docker compose -p cc-box-work --env-file instances/work/.env up -d
 # 每套的端口（DESKTOP_PORT）、数据卷（DATA_VOLUME）、主机名（BOX_HOSTNAME）、代理配置（SINGBOX_CONFIG）各不相同。
 # mac/new-instance.command 会自动生成这些配置。
 # 编排版本标识：7z9yIG4cDCuBHGr8dIEWLExu
 
-name: goldcage
+name: cc-box
 
 services:
   # 透明代理网关：通过 TUN 强制把 desktop 的全部流量（TCP/UDP/DNS、含忽略 HTTP_PROXY 的程序）
@@ -46,7 +46,7 @@ services:
         BOX_COUNTRY: ${BOX_COUNTRY:-auto}
         BOX_TZ: ${BOX_TZ:-auto}
         BOX_LANG: ${BOX_LANG:-auto}
-    image: ${DESKTOP_IMAGE:-goldcage-desktop:latest}
+    image: ${DESKTOP_IMAGE:-cc-box-desktop:latest}
     network_mode: "service:net"
     depends_on:
       - net

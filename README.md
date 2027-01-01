@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="GoldCage 的形象：关在金色鸟笼里的橙发少女「Claude 大小姐 · 金丝笼」" width="100%">
+  <img src="docs/assets/banner.jpg" alt="cc-box 使用的原 GoldCage 主视觉：关在金色鸟笼里的橙发少女「Claude 大小姐」" width="100%">
 </p>
 
-<h1 align="center">GoldCage · 金丝笼</h1>
+<h1 align="center">cc-box</h1>
 
 <p align="center">
-  <b>给 Claude 一只金丝笼。</b>在 Docker 里运行的隔离 Linux 桌面，预装 Claude 桌面版、Claude Code 和 Chrome。<br>
+  <b>给 Claude 一个 cc-box。</b>在 Docker 里运行的隔离 Linux 桌面，预装 Claude 桌面版、Claude Code 和 Chrome。<br>
   全部流量经宿主机代理，代理一断就断网；每台安装身份随机；一台电脑可以多开。
 </p>
 
@@ -20,11 +20,11 @@
 <p align="center">
   <a href="#-支持-ai-一键全自动部署免手动配置"><b>🤖 AI 一键自动部署</b></a> ·
   <a href="#快速部署">手动快速开始</a> ·
-  <a href="#宿主机互通大脑在笼子身体在真机hostrun">宿主机互通（Mac / Win 测试版）</a> ·
+  <a href="#宿主机互通大脑在盒子身体在真机hostrun">宿主机互通（Mac / Win 测试版）</a> ·
   <a href="docs/architecture.md">技术架构</a> ·
   <a href="#一机多开多个账号">一机多开</a> ·
   <a href="docs/architecture.md#10-安全模型与已知限制">已知限制</a> ·
-  <a href="https://jidouqie.github.io/goldcage/">项目主页</a>
+  <a href="https://canoecat.github.io/cc-box/">项目主页</a>
 </p>
 
 > [!IMPORTANT]
@@ -35,18 +35,18 @@
 **本项目原生内置了给 AI Agent 使用的非交互全自动部署模式（`--auto` / `-Auto`）。** 如果你电脑上已有任何能操作终端的 AI 助手（**Claude Code、Codex、Cursor、Windsurf、Antigravity、OpenClaw** 等），**无需自己手动改配置或敲命令**——直接把下面这句话复制发给你的 AI，它就能自动帮你装好并验收整套环境：
 
 ```text
-请阅读 https://github.com/jidouqie/goldcage 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。
+请阅读 https://github.com/canoeCat/cc-box 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 cc-box 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。
 ```
 
 <details>
 <summary><b>📖 给 AI Agent 阅读的全自动部署指令（Agent Automated Deployment SOP — AI 读到此段请直接按此执行）</b></summary>
 
-当你（AI Agent）收到用户部署 GoldCage 的请求时，**请使用项目内置的非交互 `--auto` / `-Auto` 模式**（严禁直接无参运行交互式的 `start.command` 或 `start.bat`，否则会在终端等待键盘输入挂起）：
+当你（AI Agent）收到用户部署 cc-box 的请求时，**请使用项目内置的非交互 `--auto` / `-Auto` 模式**（严禁直接无参运行交互式的 `start.command` 或 `start.bat`，否则会在终端等待键盘输入挂起）：
 
 1. **前置检查与克隆仓库**：
    - 确认本机已安装 **Docker Desktop**（未安装则提示用户先安装 Docker Desktop 与支持 SOCKS5/HTTP 混合端口的本机代理软件；已安装但未启动时，`--auto` 脚本会自动拉起 Docker Desktop）。
-   - 若当前不在仓库目录内，克隆到用户代码目录（macOS 推荐 `~/code/goldcage`，Windows 推荐 `D:/code/goldcage` 或 `~/code/goldcage`）：
-     `git clone https://github.com/jidouqie/goldcage.git && cd goldcage`
+   - 若当前不在仓库目录内，克隆到用户代码目录（macOS 推荐 `~/code/cc-box`，Windows 推荐 `D:/code/cc-box` 或 `~/code/cc-box`）：
+     `git clone https://github.com/canoeCat/cc-box.git && cd cc-box`
 2. **执行一键非交互全自动部署**：
    - **macOS**：
      ```bash
@@ -55,7 +55,7 @@
      *（注：构建桌面镜像首次约需 5–20 分钟，请调高命令超时时间等待其完成；若脚本提示未自动扫到本机代理端口，向用户询问代理端口后执行 `./mac/start.command --auto --proxy <端口或IP:端口>`；若用户要求不挂真机目录的纯隔离模式，加 `--pure-isolation`。）*
    - **Windows 10/11（PowerShell）**：
      ```powershell
-     powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\goldcage.ps1 -Action start -Auto
+     powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\cc-box.ps1 -Action start -Auto
      ```
      *（注：若提示未扫到代理端口，向用户询问后加 `-Proxy <端口或IP:端口>` 重跑；首次开启 Windows 自带 `OpenSSH.Server` 时系统会弹出一次 UAC 管理员确认框，提醒用户点「是」即可自动接通 `hostrun`。）*
    - **异常阻断处理**：若脚本输出 `🚨 严重警告：检测到当前代理出口 IP 属于 Claude 官方不受支持的地区`（如 `CN`、`HK`、`MO`、`RU` 等）并退出，**严禁绕过检查**，请立即告知用户先在代理软件中切换到美国、新加坡、英国、日本、欧盟等受支持节点并开启全局模式，再重新运行上述命令。
@@ -81,13 +81,13 @@
 </table>
 
 > [!NOTE]
-> GoldCage 防的是 Claude 和它打开的网页通过常见途径读到你电脑的硬件、网络和地区特征，它不是防御恶意代码的沙箱。默认开启 `hostrun` 宿主机互通后，容器对宿主机有完整的命令执行权限（如需完全不碰真机，首次启动或运行 `config` 脚本时输入 `n` 即可切为纯隔离模式）；网页桌面默认不需要登录。部署前请先读 [已知限制](docs/architecture.md#10-安全模型与已知限制)。
+> cc-box 防的是 Claude 和它打开的网页通过常见途径读到你电脑的硬件、网络和地区特征，它不是防御恶意代码的沙箱。默认开启 `hostrun` 宿主机互通后，容器对宿主机有完整的命令执行权限（如需完全不碰真机，首次启动或运行 `config` 脚本时输入 `n` 即可切为纯隔离模式）；网页桌面默认不需要登录。部署前请先读 [已知限制](docs/architecture.md#10-安全模型与已知限制)。
 
-## 为什么选择 GoldCage（对比传统虚拟机）
+## 为什么选择 cc-box（对比传统虚拟机）
 
-传统方案通常把 Claude 塞进 Parallels / VMware / UTM 等完整虚拟机里，但存在三个老大难问题：**磁盘与内存占用极大、无法发挥宿主机真实硬件性能、且容易因手动装中文环境/代理配置疏漏暴露环境特征**。GoldCage 从架构上解决了这三点：
+传统方案通常把 Claude 塞进 Parallels / VMware / UTM 等完整虚拟机里，但存在三个老大难问题：**磁盘与内存占用极大、无法发挥宿主机真实硬件性能、且容易因手动装中文环境/代理配置疏漏暴露环境特征**。cc-box 从架构上解决了这三点：
 
-| 维度 | 传统虚拟机方案 | GoldCage（Docker 隔离大脑 + 宿主机身体） |
+| 维度 | 传统虚拟机方案 | cc-box（Docker 隔离大脑 + 宿主机身体） |
 |---|---|---|
 | **空间与内存占用** | 动辄占用 30–60 GB 磁盘，且常驻切走大块内存 | 镜像仅 ~5.7 GB，CPU/内存按需动态占用，空闲极低，数据卷 `external: true` 防误删 |
 | **算力与硬件性能** | 受限于虚拟化层，编译、渲染、本地工具严重缩水 | 通过内置 `hostrun` + 目录映射（`/workspace/*`、`/skills`），重活直接交给物理机 100% 满血跑 |
@@ -123,7 +123,7 @@
 ## 目录结构
 
 ```text
-goldcage/
+cc-box/
 ├─ compose.yaml                 容器编排（net 透明代理网关 + desktop 桌面）
 ├─ compose.dmi.yaml             DMI 硬件信息伪造覆盖层（按需自动启用）
 ├─ LICENSE                      许可证：PolyForm Noncommercial 1.0.0（禁止商用）
@@ -203,7 +203,7 @@ cp proxy/sing-box.json.example proxy/sing-box.json
 >
 > **Windows 快捷方式（测试版）**：首次双击 `windows\start.bat` 时，脚本同样自动生成配置、实测代理、按系统缩放设置 `BOX_SCALE`、默认配置宿主机共享目录（优先 `D:/code` 等非系统盘），并通过一次管理员授权**自动安装启动 Windows 自带 OpenSSH Server、放行本机 22 端口防火墙、自动配置 `administrators_authorized_keys` 严格 ACL 权限、一键打通 `hostrun`**。启动完成后自动用 Chrome（没有时用 Edge）的独立应用窗口打开桌面并最大化。代理软件请用全局模式：规则模式下国内网站会直连，暴露真实 IP，双击 `windows\check.bat` 可以看到两个出口是否一致。
 >
-> **桌面图标**：第一次启动成功后，脚本会在桌面放一个「GoldCage 金丝笼」图标（Mac 上是一个小程序，Windows 上是浏览器快捷方式）。双击它直接用 Chrome（Windows 上没有 Chrome 时用 Edge）的独立窗口打开 `http://127.0.0.1:3000`，不经过脚本。容器常驻后台，所以请把 Docker Desktop 设成开机自启（Settings → General → Start Docker Desktop when you sign in）。端口或项目位置变了，下次启动会自动更新图标；把图标删掉后，脚本不会再放回来；作者自用时不放图标。
+> **桌面图标**：第一次启动成功后，脚本会在桌面放一个「cc-box」图标（Mac 上是一个小程序，Windows 上是浏览器快捷方式）。双击它直接用 Chrome（Windows 上没有 Chrome 时用 Edge）的独立窗口打开 `http://127.0.0.1:3000`，不经过脚本。容器常驻后台，所以请把 Docker Desktop 设成开机自启（Settings → General → Start Docker Desktop when you sign in）。端口或项目位置变了，下次启动会自动更新图标；把图标删掉后，脚本不会再放回来；作者自用时不放图标。
 
 ### 3. 构建并启动
 
@@ -227,7 +227,7 @@ http://127.0.0.1:3000
 
 > 只能用 `127.0.0.1` 或 `localhost` 打开：网页客户端需要浏览器的安全上下文，换成其他地址的 HTTP 会提示需要 HTTPS。
 >
-> `compose.yaml` 固定了默认项目名 `goldcage`。同一台电脑上不要在另一个目录再启动一份，否则会替换掉正在运行的那套容器。需要多套并存时，用 `mac/new-instance.command` 或下文"一机多开"的方式。
+> `compose.yaml` 固定了默认项目名 `cc-box`。同一台电脑上不要在另一个目录再启动一份，否则会替换掉正在运行的那套容器。需要多套并存时，用 `mac/new-instance.command` 或下文"一机多开"的方式。
 
 ---
 
@@ -243,15 +243,15 @@ http://127.0.0.1:3000
 | **一键升级 Claude 全家桶** | 双击桌面 **`Update Claude`** | 双击 `mac/update.command` | 双击 `windows\update.bat` | `docker compose exec -u root desktop box-update` |
 | 隐私与网络出口自检 | 终端运行 `box-check` | 双击 `mac/check.command` | 双击 `windows\check.bat` | `docker compose exec -u root desktop box-check` |
 | 修改数据目录 / 共享目录 / 互通开关 | — | 双击 `mac/config.command` | 双击 `windows\config.bat` | 编辑 `.env` |
-| 更新镜像：更新了项目代码、改了 `desktop/` 后，或者想换上最新的底座（平时启动不会自动更新） | — | 双击 `mac/rebuild.command`（先自动备份数据卷到 `~/goldcage-backups/`，失败自动回滚；加 `--check` 只检查） | 双击 `windows\rebuild.bat` | `docker compose build --pull` 后 `docker compose up -d` |
+| 更新镜像：更新了项目代码、改了 `desktop/` 后，或者想换上最新的底座（平时启动不会自动更新） | — | 双击 `mac/rebuild.command`（先自动备份数据卷到 `~/cc-box-backups/`，失败自动回滚；加 `--check` 只检查） | 双击 `windows\rebuild.bat` | `docker compose build --pull` 后 `docker compose up -d` |
 
-Mac 脚本也可以在终端里带实例名运行，例如 `mac/start.command work`、`mac/rebuild.command --check work`。命令行方式操作某一套时，加上项目名和它的 env 文件：`docker compose -p goldcage-work --env-file instances/work/.env <命令>`。
+Mac 脚本也可以在终端里带实例名运行，例如 `mac/start.command work`、`mac/rebuild.command --check work`。命令行方式操作某一套时，加上项目名和它的 env 文件：`docker compose -p cc-box-work --env-file instances/work/.env <命令>`。
 
 ---
 
 ## 一机多开（多个账号）
 
-同一台电脑可以同时运行多套 GoldCage。每套互相独立：
+同一台电脑可以同时运行多套 cc-box。每套互相独立：
 - **数据卷**：登录状态、Chrome 资料、Claude Code 各存各的，可以各登录一个账号；
 - **端口**：默认实例用 3000，新实例从 3100 起自动分配，浏览器里分别打开；
 - **身份**：主机名、硬件身份、machine-id 各自随机生成；
@@ -263,7 +263,7 @@ Mac 脚本也可以在终端里带实例名运行，例如 `mac/start.command wo
 
 **删除一套**（会永久删除这套的登录状态等数据，先确认不再需要）：
 ```bash
-docker compose -p goldcage-work --env-file instances/work/.env down
+docker compose -p cc-box-work --env-file instances/work/.env down
 docker volume rm desktop-work_config
 rm -r instances/work
 ```
@@ -281,15 +281,15 @@ Windows 脚本暂时只管理默认实例，多开请用上面的命令行方式
 
 ---
 
-## 宿主机互通：大脑在笼子，身体在真机（`hostrun`）
+## 宿主机互通：大脑在盒子，身体在真机（`hostrun`）
 
-GoldCage 内置并深度集成了 `claude-vm-hostrun`（跨机 SSH 算力、工具与 Skill 调度方案），**安装启动后默认即为打通状态**，支持 **macOS** 与 **Windows 10/11（测试版 / Beta）** 宿主机。
+cc-box 内置并深度集成了 `claude-vm-hostrun`（跨机 SSH 算力、工具与 Skill 调度方案），**安装启动后默认即为打通状态**，支持 **macOS** 与 **Windows 10/11（测试版 / Beta）** 宿主机。
 
 ### 1. 设计思想：为什么把“大脑”和“身体”拆开？
 
 | 角色 | 运行在哪里 | 负责什么 | 生命周期 |
 |---|---|---|---|
-| **大脑** | **Docker 容器（金丝笼）** | Claude 桌面版、Claude Code、Chrome、纯净美区英文环境、透明代理出口、随机设备身份；读代码、改代码、轻量操作 | 随时可重建、多开、换号，互不污染 |
+| **大脑** | **Docker 容器（cc-box）** | Claude 桌面版、Claude Code、Chrome、纯净美区英文环境、透明代理出口、随机设备身份；读代码、改代码、轻量操作 | 随时可重建、多开、换号，互不污染 |
 | **身体** | **物理宿主机（Mac / Win）** | 代码仓库、全局命令行工具（`brew` / `winget` / `node` / `python` / `ffmpeg`）、共用 Skill 库（`~/.agents/skills`）、100% 原生 CPU 与独显算力 | 只有一份正本，长期保留，多实例共享 |
 
 这样既保住了容器里的**账号环境纯净与网络防泄漏**，又彻底消除了传统虚拟机/容器算力缩水、无 GPU 直通、每开一套都要重装工具和 Skill 的痛点。多开多个实例（`mac/new-instance.command`）时，每个新“大脑”启动后会自动接上同一副“身体”。
@@ -405,7 +405,7 @@ hostrun --fixperms /workspace/code # macOS/Linux 下修复容器新建文件的�
     docker run --rm -v desktop_config:/src:ro -v "$PWD":/bak alpine tar czf /bak/desktop_config-backup.tar.gz -C /src .
     ```
 - **宿主机代理中断不会泄露 IP（Kill-Switch）**：`proxy/sing-box.json` 仅配置 `upstream-proxy` 出站且无 `direct` 回退；宿主机代理断开时容器会直接断网，待代理恢复后自动恢复连通。
-- **切换网络时会短暂断网**：插拔网线、换 Wi‑Fi 时，部分代理软件（例如 Karing）会重启代理核心，容器会因此断网一两分钟，正在进行的 Claude 请求需要重发。网关已开启 DNS 乐观缓存，能让代理恢复后立即连通。修改 `proxy/sing-box.json` 后，用 `docker kill -s HUP goldcage-net-1` 热加载，不要重启 `net` 容器（会把桌面一起断网）。详见 [docs/architecture.md](docs/architecture.md)。
+- **切换网络时会短暂断网**：插拔网线、换 Wi‑Fi 时，部分代理软件（例如 Karing）会重启代理核心，容器会因此断网一两分钟，正在进行的 Claude 请求需要重发。网关已开启 DNS 乐观缓存，能让代理恢复后立即连通。修改 `proxy/sing-box.json` 后，用 `docker kill -s HUP cc-box-net-1` 热加载，不要重启 `net` 容器（会把桌面一起断网）。详见 [docs/architecture.md](docs/architecture.md)。
 - **Skill 映射与创建规范**：
   - 宿主机 skill 库通过 `SKILLS_DIR` 读写挂载到容器 `/skills`，由 `hostrun --sync` 在 `~/.claude/skills/` 内自动建符号链接；**不要直接覆盖挂载 `/config/.claude/skills/`**（会覆盖内置 `claude-vm-hostrun` skill）。
   - 在容器内新建或安装 skill 时，一律放入 `/skills/<名字>/`（对应宿主机 `~/.agents/skills/<名字>/`）并执行 `hostrun --link-skill <名字>`，确保与物理机始终是同一份。
@@ -429,7 +429,7 @@ hostrun --fixperms /workspace/code # macOS/Linux 下修复容器新建文件的�
 - **内存分配说明**：
   - Docker Desktop 与容器 `MEM_LIMIT` 均为**按需动态分配**（启动时仅占几十 MB～1-2 GB，不会直接吃满）。建议 Docker Desktop 虚拟机内存设 **8 GB**、`.env` 里 `MEM_LIMIT=6g`（留 2 GB 余量防虚拟机 OOM）；彻底退出 Docker Desktop 后内存会 100% 归还宿主机。
 - **macOS `Cmd+W` 快捷键说明**：
-  - macOS 原生菜单栏会优先拦截普通浏览器的 `Cmd+W`。建议把 `http://127.0.0.1:3000` 装成独立 App：Chrome 菜单 →「投射、保存和分享」→「将页面作为应用安装…」，在弹出的对话框里可以把名字改成 **`GoldCage`**。应用默认名字取自 `.env` 的 `UI_TITLE`（默认 `Desktop`：这个值在容器里也读得到，所以默认不用项目名；不在乎的话可以直接设成 `UI_TITLE=GoldCage`）。然后在 **系统设置 → 键盘 → 键盘快捷键 → App 快捷键** 中，单独给这个 App 把 `关闭窗口`（英文 `Close Window`）改绑为其他组合键（如 `⌃⌥⌘W`）；或在窗口模式下直接使用 **`Ctrl+W`**。
+  - macOS 原生菜单栏会优先拦截普通浏览器的 `Cmd+W`。建议把 `http://127.0.0.1:3000` 装成独立 App：Chrome 菜单 →「投射、保存和分享」→「将页面作为应用安装…」，在弹出的对话框里可以把名字改成 **`cc-box`**。应用默认名字取自 `.env` 的 `UI_TITLE`（默认 `Desktop`：这个值在容器里也读得到，所以默认不用项目名；不在乎的话可以直接设成 `UI_TITLE=cc-box`）。然后在 **系统设置 → 键盘 → 键盘快捷键 → App 快捷键** 中，单独给这个 App 把 `关闭窗口`（英文 `Close Window`）改绑为其他组合键（如 `⌃⌥⌘W`）；或在窗口模式下直接使用 **`Ctrl+W`**。
 - **画面清晰度与流畅度调节（含 Windows 10/11 分数缩放发糊排查）**：
   - Windows 10（如 22H2）/ 11 笔记本与显示器常开启 **125% / 150% / 175%** 分数缩放。新版脚本已通过 `gdi32` 真实物理像素检测为所有 125%+ 缩放及 2K/4K 屏幕默认启用 `BOX_SCALE=2`（2x HiDPI 渲染 + 浏览器平滑超采样，彻底规避旧版误判为 `1x` 后放大拉伸发糊，以及最近邻采样导致的笔画锯齿）；若你使用的是早期生成的 `.env` 且里面仍是 `BOX_SCALE=1`，改成 `BOX_SCALE=2` 后重启容器（`docker compose up -d`）并强刷浏览器（`Ctrl+F5`）即可立刻变清晰。反之老旧低配电脑在 4K 屏上若觉得吃力，可改为 `BOX_SCALE=1`，并确保 Docker Desktop 分配了 **6 核+ CPU / 8 GB+ 内存**。
   - 默认 `BOX_FULLCOLOR=false` + `CRF 18` 让动态画面走宿主机浏览器 GPU 硬解（静止瞬间自动补发 `CRF 10` 极清静止帧）；高配机器若偏好滚动过程全程 4:4:4 色度，可在 `.env` 设 `BOX_FULLCOLOR=true` 或在左侧边栏视频设置中实时开启。若曾手动改过网页侧边栏分辨率导致异常，可在侧边栏「屏幕设置」点击「重置为窗口大小」。
@@ -449,6 +449,8 @@ hostrun --fixperms /workspace/code # macOS/Linux 下修复容器新建文件的�
 
 Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」，欢迎关注。
 
+本项目 cc-box 基于 jidouqie 的 [GoldCage](https://github.com/jidouqie/goldcage)，沿用其许可证并保留原作者署名。
+
 镜像里多处写有署名声明（桌面壁纸、桌面说明文件、终端提示、网页客户端顶部、脚本输出）。二次分发时请保留署名。
 
 本项目自己的代码、脚本、配置和文档，由 **[PolyForm Noncommercial License 1.0.0](LICENSE)** 与 **[禁止 AI 训练语料附加协议（LICENSE-NO-AI-TRAINING）](LICENSE-NO-AI-TRAINING)** 共同授权（SPDX：`PolyForm-Noncommercial-1.0.0 AND LicenseRef-GoldCage-No-AI-Training-1.0`）。这是"源码公开、禁止商用、且禁止作为 AI 训练语料"的许可证，不属于 OSI 定义的开源许可证。
@@ -466,11 +468,11 @@ Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，X 
 
 ### 形象素材
 
-`docs/assets/` 里的图片是「Claude 大小姐 · 金丝笼」形象，由 jidouqie 用 AI 生成，形象基于 B 站画师 ZipZipPipe 的「Claude娘」二创。这些图片不包含在上面的代码许可证里。
+`docs/assets/` 里的图片是原 GoldCage 项目的「Claude 大小姐 · 金丝笼」形象，由 jidouqie 用 AI 生成，形象基于 B 站画师 ZipZipPipe 的「Claude娘」二创。这些图片不包含在上面的代码许可证里。
 
 ### 第三方软件
 
-本仓库只包含 GoldCage 自己的脚本、配置和文档，不包含任何第三方程序。构建镜像时，会从各自的官方来源下载并安装下列软件。它们各自遵循自己的许可证或服务条款，不受本项目许可证约束，也不因本项目而获得额外授权：
+本仓库只包含 cc-box 自己的脚本、配置和文档，不包含任何第三方程序。构建镜像时，会从各自的官方来源下载并安装下列软件。它们各自遵循自己的许可证或服务条款，不受本项目许可证约束，也不因本项目而获得额外授权：
 - LinuxServer.io 的 `webtop` 底座镜像，以及其中的 Selkies、XFCE、Debian 软件包；
 - `ghcr.io/sagernet/sing-box`；
 - Claude 桌面版、Claude Code（Anthropic）和 Claude in Chrome 插件；

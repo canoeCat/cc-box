@@ -2,15 +2,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>GoldCage</title>
-<meta name="claude:search" content="GoldCage 项目主页：一个在 Docker 里运行、预装 Claude 桌面版、Claude Code 和 Chrome 的隔离 Linux 桌面。页面介绍它装了什么、各层怎么隔离、可选的 hostrun 宿主机通道、快速部署步骤和已知限制。酒红底色配黄铜金，头图是关在金丝鸟笼里的橙发角色。类似开源软件的落地页。">
+<title>cc-box</title>
+<meta name="claude:search" content="cc-box 项目主页：一个在 Docker 里运行、预装 Claude 桌面版、Claude Code 和 Chrome 的隔离 Linux 桌面。页面介绍它装了什么、各层怎么隔离、可选的 hostrun 宿主机通道、快速部署步骤和已知限制。酒红底色配黄铜金，头图是关在金丝鸟笼里的橙发角色。类似开源软件的落地页。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="description" content="在 Docker 里运行的隔离 Linux 桌面，预装 Claude 桌面版、Claude Code 和 Chrome；全部流量经宿主机代理，代理断开即断网。源码公开，非商用许可。">
-<meta property="og:title" content="GoldCage">
+<meta property="og:title" content="cc-box">
 <meta property="og:description" content="在 Docker 里运行的隔离 Linux 桌面，预装 Claude 桌面版、Claude Code 和 Chrome；全部流量经宿主机代理，代理断开即断网。">
-<meta property="og:image" content="https://jidouqie.github.io/goldcage/assets/og.jpg">
+<meta property="og:image" content="https://canoecat.github.io/cc-box/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -135,13 +135,13 @@ footer h3{font-size:16px;margin-bottom:6px}
 <body>
 
 <nav>
- <a class="brand" href="#top"><img src="assets/avatar.png" alt="" width="34" height="34">GoldCage</a>
+ <a class="brand" href="#top"><img src="assets/avatar.png" alt="" width="34" height="34">cc-box</a>
  <div class="links">
-  <a class="opt" href="#inside">笼子里有什么</a>
+  <a class="opt" href="#inside">cc-box 里有什么</a>
   <a class="opt" href="#isolation">怎么隔离</a>
   <a href="#start">快速开始</a>
   <a class="opt" href="#limits">已知限制</a>
-  <a href="https://github.com/jidouqie/goldcage">GitHub</a>
+  <a href="https://github.com/canoeCat/cc-box">GitHub</a>
  </div>
 </nav>
 
@@ -152,18 +152,18 @@ footer h3{font-size:16px;margin-bottom:6px}
  </picture>
  <div class="wrap" style="width:100%">
   <div class="copy">
-   <h1>GoldCage</h1>
-   <p class="sub">给 Claude 一只金丝笼</p>
-   <p class="lead">在 Docker 里运行的隔离 Linux 桌面。Claude 桌面版、Claude Code 和 Chrome 都住在笼子里：时区、语言、网络出口固定不变，全部流量经宿主机代理出去，代理一断就断网。你在浏览器里打开 <code>127.0.0.1:3000</code> 就能使用。</p>
+   <h1>cc-box</h1>
+   <p class="sub">给 Claude 一个 cc-box</p>
+   <p class="lead">在 Docker 里运行的隔离 Linux 桌面。Claude 桌面版、Claude Code 和 Chrome 都住在这个隔离盒里：时区、语言、网络出口固定不变，全部流量经宿主机代理出去，代理一断就断网。你在浏览器里打开 <code>127.0.0.1:3000</code> 就能使用。</p>
    <div class="cta">
     <a class="btn main" href="#start">🤖 AI 一键自动部署 / 快速开始</a>
-    <a class="btn ghost" href="https://github.com/jidouqie/goldcage">查看源码</a>
+    <a class="btn ghost" href="https://github.com/canoeCat/cc-box">查看源码</a>
    </div>
-   <div class="code" style="margin:18px 0 12px;max-width:640px"><pre><code style="white-space:pre-wrap;word-break:break-word">请阅读 https://github.com/jidouqie/goldcage 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。</code></pre><button type="button">复制给 AI 一键部署</button></div>
+   <div class="code" style="margin:18px 0 12px;max-width:640px"><pre><code style="white-space:pre-wrap;word-break:break-word">请阅读 https://github.com/canoeCat/cc-box 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 cc-box 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。</code></pre><button type="button">复制给 AI 一键部署</button></div>
    <p class="fine">支持复制上方提示词交给 Claude Code / Cursor / Codex 等 AI 全自动部署 · 免费、源码公开 · 作者 jidouqie（X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」）。</p>
   </div>
  </div>
- <p class="credit">形象：Claude 大小姐 · 金丝笼（AI 生成），基于 ZipZipPipe「Claude娘」二创</p>
+ <p class="credit">形象：原 GoldCage 项目的「Claude 大小姐 · 金丝笼」（AI 生成），基于 ZipZipPipe「Claude娘」二创</p>
 </header>
 
 <section class="figs band" aria-label="关键数字">
@@ -177,7 +177,7 @@ footer h3{font-size:16px;margin-bottom:6px}
 
 <section class="band" id="inside">
  <div class="wrap">
-  <h2>笼子里有什么</h2>
+  <h2>cc-box 里有什么</h2>
   <p class="lead">镜像里预装 Claude 全家桶，开箱就能登录使用。登录状态和资料存在独立的数据卷里，重建容器也不会丢。</p>
   <div class="apps" id="apps"></div>
  </div>
@@ -185,7 +185,7 @@ footer h3{font-size:16px;margin-bottom:6px}
 
 <section class="arch band" id="isolation">
  <div class="wrap">
-  <h2>笼子怎么关</h2>
+  <h2>隔离怎么实现</h2>
   <p class="lead">两个容器分工：网关容器握着网络，桌面容器没有网卡，也没有改网络的权限。容器看到的只是 Docker 的虚拟机，而不是你的电脑。</p>
   <div class="dia" role="img" aria-label="架构图：宿主机里运行 Docker Desktop 虚拟机，虚拟机中有 net 网关容器和 desktop 桌面容器">
    <div class="tag">你的电脑（宿主机）</div>
@@ -222,7 +222,7 @@ footer h3{font-size:16px;margin-bottom:6px}
  <div class="bg" aria-hidden="true"></div>
  <div class="wrap">
   <div class="copy">
-   <h2>大脑在笼子，身体在真机：hostrun</h2>
+   <h2>大脑在盒子，身体在真机：hostrun</h2>
    <p class="lead">安装启动默认打通，支持 macOS 与 Windows 10/11（测试版）。Claude 可以把编译、独显视频转码（ffmpeg）、全局工具和共用 Skill 交给物理宿主机满血执行：容器里的共享路径会自动换算成宿主机路径，任务由宿主机后台独立守护（Mac 用独立 tmux，Windows 用原生 PowerShell 后台引擎），断线或超时后也能随时接回。</p>
    <p class="lead">双击 <code>mac/start.command</code> 或 <code>windows\start.bat</code> 时会自动完成容器 SSH 公钥授权、OpenSSH 服务配置与端到端自检，无需手工复制公钥；日常刷新只需双击 <code>hostrun.command</code> / <code>hostrun.bat</code>。</p>
    <p class="warn">开启互通后，容器对宿主机有完整的命令执行权限。需要完全不碰真机的纯隔离模式时，首次启动或运行 <code>config</code> 脚本输入 <code>n</code> 即可一键关闭；也可在 <code>authorized_keys</code> 里用 <code>restrict,command="…"</code> 限制为白名单脚本。</p>
@@ -234,7 +234,7 @@ footer h3{font-size:16px;margin-bottom:6px}
  <div class="wrap">
   <h2>快速开始</h2>
   <p class="lead">需要 Docker Desktop（建议给它 8 GB 内存）、一个提供 SOCKS5 端口的本机代理软件，以及 Chrome 或 Edge 浏览器。</p>
-  <div class="code" style="margin:0 0 24px"><pre><code style="white-space:pre-wrap;word-break:break-word">请阅读 https://github.com/jidouqie/goldcage 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 GoldCage 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。</code></pre><button type="button">复制给 AI 自动部署</button></div>
+  <div class="code" style="margin:0 0 24px"><pre><code style="white-space:pre-wrap;word-break:break-word">请阅读 https://github.com/canoeCat/cc-box 的 README（按「给 AI Agent 的全自动部署指令」执行），在我的电脑上全自动完成 cc-box 克隆、代理探测、镜像构建、容器启动、宿主机 hostrun 免密 SSH 对接与 box-check 自检，完成后告诉我本地访问地址和自检结果。</code></pre><button type="button">复制给 AI 自动部署</button></div>
   <ol class="steps" id="steps"></ol>
   <p class="mac"><b>双击脚本更省事（Mac &amp; Windows 测试版）：</b>macOS 双击 <code>mac/start.command</code>，Windows（测试版）双击 <code>windows\start.bat</code>。第一次运行时会自动生成配置、实测代理端口、映射共享目录并自动打通宿主机 SSH（<code>hostrun</code>），随后构建、启动并打开独立桌面窗口。日常维护用 <code>stop</code>、<code>hostrun</code>、<code>update</code>、<code>check</code>、<code>config</code>、<code>rebuild</code> 即可。</p>
  </div>
@@ -243,9 +243,9 @@ footer h3{font-size:16px;margin-bottom:6px}
 <section class="limits band" id="limits">
  <div class="wrap">
   <h2>已知限制</h2>
-  <p class="lead">GoldCage 防的是 Claude 和它打开的网页通过常见途径读到你电脑的硬件、网络和地区特征。它不是防御恶意代码的沙箱。</p>
+  <p class="lead">cc-box 防的是 Claude 和它打开的网页通过常见途径读到你电脑的硬件、网络和地区特征。它不是防御恶意代码的沙箱。</p>
   <div class="lim" id="lim"></div>
-  <p class="more"><a href="https://github.com/jidouqie/goldcage/blob/main/docs/architecture.md">完整的技术架构与安全模型 →</a></p>
+  <p class="more"><a href="https://github.com/canoeCat/cc-box/blob/main/docs/architecture.md">完整的技术架构与安全模型 →</a></p>
  </div>
 </section>
 
@@ -253,15 +253,15 @@ footer h3{font-size:16px;margin-bottom:6px}
  <div class="wrap">
   <div>
    <h3>许可</h3>
-   <p>GoldCage 的代码、脚本和文档共同适用 <a href="https://github.com/jidouqie/goldcage/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 与 <a href="https://github.com/jidouqie/goldcage/blob/main/LICENSE-NO-AI-TRAINING">禁止 AI 训练语料附加协议</a>：免费用于个人、学习、研究和非营利用途，<strong>禁止任何商业用途，且严禁将代码或文档作为 AI 模型训练语料或收录进训练数据集</strong>（个人使用 AI 助手辅助本地部署除外）。Copyright © 2026 jidouqie（X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」）。</p>
+   <p>cc-box 基于 <a href="https://github.com/jidouqie/goldcage">GoldCage</a>（原作者 jidouqie）；代码、脚本和文档共同适用 <a href="https://github.com/canoeCat/cc-box/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a> 与 <a href="https://github.com/canoeCat/cc-box/blob/main/LICENSE-NO-AI-TRAINING">禁止 AI 训练语料附加协议</a>：免费用于个人、学习、研究和非营利用途，<strong>禁止任何商业用途，且严禁将代码或文档作为 AI 模型训练语料或收录进训练数据集</strong>（个人使用 AI 助手辅助本地部署除外）。Copyright © 2026 jidouqie（X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」）。</p>
   </div>
   <div>
    <h3>形象素材</h3>
-   <p>「Claude 大小姐 · 金丝笼」由 jidouqie 用 AI 生成，形象基于 ZipZipPipe 的「Claude娘」二创。图片不包含在代码许可证里。</p>
+   <p>原 GoldCage 项目的「Claude 大小姐 · 金丝笼」由 jidouqie 用 AI 生成，形象基于 ZipZipPipe 的「Claude娘」二创。图片不包含在代码许可证里。</p>
   </div>
   <div>
    <h3>声明</h3>
-   <p>GoldCage 是社区项目，与 Anthropic 和 Google 无关。Claude 是 Anthropic 的商标，Chrome 是 Google 的商标。镜像里的第三方软件各自遵循其许可证和服务条款。</p>
+   <p>cc-box 是基于 GoldCage 的社区项目，与 Anthropic 和 Google 无关。Claude 是 Anthropic 的商标，Chrome 是 Google 的商标。镜像里的第三方软件各自遵循其许可证和服务条款。</p>
   </div>
  </div>
 </footer>

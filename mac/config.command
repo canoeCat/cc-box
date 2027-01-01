@@ -1,5 +1,5 @@
 #!/bin/bash
-# 双击修改用户数据目录与宿主机互通（共享目录 / hostrun），改完会自动重启这套 GoldCage
+# 双击修改用户数据目录与宿主机互通（共享目录 / hostrun），改完会自动重启这套 cc-box
 cd "$(dirname "$0")/.." || exit 1
 # shellcheck source=lib-instance.sh
 . mac/lib-instance.sh
