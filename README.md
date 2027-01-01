@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="cc-box 使用的原 GoldCage 主视觉：关在金色鸟笼里的橙发少女「Claude 大小姐」" width="100%">
+  <img src="docs/assets/banner.jpg" alt="cc-box 主视觉：关在金色鸟笼里的橙发少女「Claude 大小姐」" width="100%">
 </p>
 
 <h1 align="center">cc-box</h1>
@@ -28,7 +28,7 @@
 </p>
 
 > [!IMPORTANT]
-> **本方案免费、源码公开。** 作者 **jidouqie**，X / Bilibili / 抖音 / YouTube / 公众号 全网同名 **「吉豆茄」**，欢迎关注。
+> **本方案免费、源码公开。** 作者 **canoeCat**，GitHub：[canoeCat](https://github.com/canoeCat)。
 
 ## 🤖 支持 AI 一键全自动部署（免手动配置）
 
@@ -447,13 +447,11 @@ hostrun --fixperms /workspace/code # macOS/Linux 下修复容器新建文件的�
 
 ## 许可证
 
-Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」，欢迎关注。
-
-本项目 cc-box 基于 jidouqie 的 [GoldCage](https://github.com/jidouqie/goldcage)，沿用其许可证并保留原作者署名。
+Copyright © 2026 [canoeCat](https://github.com/canoeCat)。作者 canoeCat。
 
 镜像里多处写有署名声明（桌面壁纸、桌面说明文件、终端提示、网页客户端顶部、脚本输出）。二次分发时请保留署名。
 
-本项目自己的代码、脚本、配置和文档，由 **[PolyForm Noncommercial License 1.0.0](LICENSE)** 与 **[禁止 AI 训练语料附加协议（LICENSE-NO-AI-TRAINING）](LICENSE-NO-AI-TRAINING)** 共同授权（SPDX：`PolyForm-Noncommercial-1.0.0 AND LicenseRef-GoldCage-No-AI-Training-1.0`）。这是"源码公开、禁止商用、且禁止作为 AI 训练语料"的许可证，不属于 OSI 定义的开源许可证。
+本项目自己的代码、脚本、配置和文档，由 **[PolyForm Noncommercial License 1.0.0](LICENSE)** 与 **[禁止 AI 训练语料附加协议（LICENSE-NO-AI-TRAINING）](LICENSE-NO-AI-TRAINING)** 共同授权（SPDX：`PolyForm-Noncommercial-1.0.0 AND LicenseRef-CCBox-No-AI-Training-1.0`）。这是"源码公开、禁止商用、且禁止作为 AI 训练语料"的许可证，不属于 OSI 定义的开源许可证。
 
 **允许（免费）：**
 - 个人使用：个人学习、研究、实验、测试、爱好项目、私人娱乐（包括个人在本地使用 AI 编程助手读取本仓库辅助自身部署与排障），前提是没有预期的商业用途且不用于模型训练；
@@ -464,11 +462,11 @@ Copyright © 2026 [jidouqie](https://github.com/jidouqie)。作者 jidouqie，X 
 - **任何形式的 AI / 机器学习训练用途（无论商用或非商用）**：严禁将本仓库的任何代码、脚本、文档或衍生内容用于大模型/代码模型/机器学习模型的预训练、微调、蒸馏、RLHF、合成数据生成，或抓取收录进任何 AI 训练语料库与数据集（详见 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING)，已声明保留全部 TDM 文本与数据挖掘权利）。
 - **任何商业用途**：例如公司或个人用它开展业务、拿它做付费服务或付费产品、把它或修改版出售或打包出售。公司内部用于业务也算商业用途。
 
-需要商用授权或特殊书面许可，请先通过 GitHub 联系作者 [jidouqie](https://github.com/jidouqie)。以上只是通俗说明，一切以 [LICENSE](LICENSE) 与 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING) 原文为准。
+需要商用授权或特殊书面许可，请先通过 GitHub 联系作者 [canoeCat](https://github.com/canoeCat)。以上只是通俗说明，一切以 [LICENSE](LICENSE) 与 [LICENSE-NO-AI-TRAINING](LICENSE-NO-AI-TRAINING) 原文为准。
 
 ### 形象素材
 
-`docs/assets/` 里的图片是原 GoldCage 项目的「Claude 大小姐 · 金丝笼」形象，由 jidouqie 用 AI 生成，形象基于 B 站画师 ZipZipPipe 的「Claude娘」二创。这些图片不包含在上面的代码许可证里。
+`docs/assets/` 里的图片是「Claude 大小姐」形象，由 canoeCat 用 AI 生成，形象基于 B 站画师 ZipZipPipe 的「Claude娘」二创。这些图片不包含在上面的代码许可证里。
 
 ### 第三方软件
 

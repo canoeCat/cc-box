@@ -1,6 +1,6 @@
 # 形象素材
 
-本目录的图片是原 GoldCage 项目的「Claude 大小姐 · 金丝笼」形象，由 jidouqie 用 AI 生成，形象基于 B 站画师 **ZipZipPipe** 的「Claude娘」二创，为了网页使用做了缩放和压缩。
+本目录的图片是「Claude 大小姐」形象，由 canoeCat 用 AI 生成，形象基于 B 站画师 **ZipZipPipe** 的「Claude娘」二创，为了网页使用做了缩放和压缩。
 
 这些图片不包含在仓库根目录 LICENSE 的代码许可证里。
 

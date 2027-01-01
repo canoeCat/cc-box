@@ -96,7 +96,7 @@ RUN find /custom-cont-init.d /usr/local/bin /defaults/startwm.sh /opt/claude-vm-
 
 # 网页客户端的两份副本（40-notice 启动时选用其中一份）：
 # - web-fixed：在页面最前面固定像素密度，浏览器拖到不同显示器上时，远程桌面的分辨率和界面大小保持不变
-# - web-notice：web-fixed 再加上顶部署名条（cc-box · jidouqie · 抖音「吉豆茄」），作者模式之外使用
+# - web-notice：web-fixed 再加上顶部署名条（cc-box · canoeCat），作者模式之外使用
 # 交互式终端的署名：bash.bashrc 读取 /etc/profile.d/zz-notice.sh（启用时才存在）
 RUN set -eux; \
     cp -a /usr/share/selkies/web /usr/share/selkies/web-fixed; \
@@ -117,4 +117,4 @@ RUN . /usr/local/lib/region.sh && \
     region_compute_profile "${BOX_COUNTRY}" "${BOX_TZ}" "${BOX_LANG}" && \
     region_apply_system
 
-LABEL org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0 AND LicenseRef-GoldCage-No-AI-Training-1.0"
+LABEL org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0 AND LicenseRef-CCBox-No-AI-Training-1.0"

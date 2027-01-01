@@ -853,11 +853,11 @@ function Start-Box([bool]$OpenBrowser = $true) {
         Write-Host "cc-box 已启动：$url（建议用 Chrome 或 Edge 打开，剪贴板才能双向使用）" -ForegroundColor Green
         Update-DesktopShortcut $url
     }
-    # 署名声明：cc-box 基于 jidouqie 的 GoldCage，保留原作者署名（抖音「吉豆茄」）；作者自用（LICENSE_KEY 哈希匹配）时不显示
+    # 署名声明：cc-box 由作者 canoeCat 制作，保留作者署名；作者自用（LICENSE_KEY 哈希匹配）时不显示
     if (-not (Test-AuthorMode)) {
         Write-Host ""
         Write-Host " cc-box（Windows 测试版）· 免费、源码公开的 Claude 隔离桌面方案" -ForegroundColor Yellow
-        Write-Host " 作者 jidouqie · X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」" -ForegroundColor Yellow
+        Write-Host " 作者 canoeCat · GitHub：github.com/canoeCat" -ForegroundColor Yellow
         Write-Host " 源码：https://github.com/canoeCat/cc-box" -ForegroundColor Yellow
     }
     if ($OpenBrowser) { Start-Sleep -Seconds 5 }

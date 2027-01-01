@@ -14,7 +14,7 @@ INSTANCES_DIR="instances"
 fail() { echo; echo "✗ $*"; [ -t 0 ] && { echo "按回车关闭"; read -r; }; exit 1; }
 
 # ---------- 署名声明 ----------
-# cc-box 基于 jidouqie 的 GoldCage，保留原作者署名（抖音「吉豆茄」）。
+# cc-box 由作者 canoeCat 制作，保留作者署名。
 # 作者自用：.env 里 LICENSE_KEY 的 SHA-256 等于下面的值时不显示。其他人请保留署名。
 NOTICE_OWNER_SHA256=2f1792f6f93acdbae1c68d219296b179a6f3851d2bb3b49c6e14f055606a66d7
 # 作者自用：不显示署名声明，也不在桌面放图标
@@ -28,7 +28,7 @@ show_notice() {
   echo
   echo "────────────────────────────────────────────────────────────"
   echo " cc-box · 免费、源码公开的 Claude 隔离桌面方案"
-  echo " 原作者 jidouqie · X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」"
+  echo " 作者 canoeCat · GitHub：github.com/canoeCat"
   echo " 源码：https://github.com/canoeCat/cc-box"
   echo "────────────────────────────────────────────────────────────"
 }

@@ -1,8 +1,7 @@
-cc-box（基于 GoldCage 金丝笼）· 免费、源码公开的 Claude 隔离桌面方案
+cc-box · 免费、源码公开的 Claude 隔离桌面方案
 
-原作者：jidouqie
-X / Bilibili / 抖音 / YouTube / 公众号 全网同名「吉豆茄」，欢迎关注
-本项目源码：https://github.com/canoeCat/cc-box
-原项目（GoldCage）：https://github.com/jidouqie/goldcage
+作者：canoeCat
+GitHub：https://github.com/canoeCat
+源码：https://github.com/canoeCat/cc-box
 
-cc-box is free, source-available software based on GoldCage by jidouqie (X / Bilibili / Douyin / YouTube / WeChat Official Account: 吉豆茄).
+cc-box is free, source-available software by canoeCat (https://github.com/canoeCat).

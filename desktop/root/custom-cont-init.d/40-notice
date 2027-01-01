@@ -1,5 +1,5 @@
 #!/usr/bin/with-contenv bash
-# 署名声明：cc-box 基于 jidouqie 的 GoldCage，保留原作者署名（抖音「吉豆茄」）。
+# 署名声明：cc-box 由作者 canoeCat 制作，保留作者署名。
 # 每次启动按开关安装或移除：壁纸、桌面说明文件、终端提示、应用菜单"关于"、网页客户端顶部署名条、/etc/motd。
 . /usr/local/lib/notice.sh
 H=/config
@@ -27,7 +27,7 @@ cp "$N/about.desktop" "$APP"
 chown abc:abc "$DESK_FILE" "$APP" 2>/dev/null || true
   WALL_EXEC="/usr/local/bin/box-wallpaper --force /usr/local/share/notice/wallpaper.jpg"
   WEB=/usr/share/selkies/web-notice
-  echo "[init] 已安装署名声明（cc-box · jidouqie · 抖音「吉豆茄」）"
+  echo "[init] 已安装署名声明（cc-box · canoeCat）"
 fi
 
 # 桌面壁纸（压暗后的低调版本）：作者模式用无字版，且不覆盖用户自己换过的壁纸；其他人用带小字署名的版本
