@@ -203,7 +203,7 @@ cp proxy/sing-box.json.example proxy/sing-box.json
 >
 > **Windows 快捷方式（测试版）**：首次双击 `windows\start.bat` 时，脚本同样自动生成配置、实测代理、按系统缩放设置 `BOX_SCALE`、默认配置宿主机共享目录（优先 `D:/code` 等非系统盘），并通过一次管理员授权**自动安装启动 Windows 自带 OpenSSH Server、放行本机 22 端口防火墙、自动配置 `administrators_authorized_keys` 严格 ACL 权限、一键打通 `hostrun`**。启动完成后自动用 Chrome（没有时用 Edge）的独立应用窗口打开桌面并最大化。代理软件请用全局模式：规则模式下国内网站会直连，暴露真实 IP，双击 `windows\check.bat` 可以看到两个出口是否一致。
 >
-> **桌面图标**：第一次启动成功后，脚本会在桌面放一个图标（Mac 上是名为「CC」的小程序，使用圆角透明图标的完整多尺寸版本；Windows 上是「cc-box」浏览器快捷方式）。双击它直接用 Chrome（Windows 上没有 Chrome 时用 Edge）的独立窗口打开 `http://127.0.0.1:3000`，不经过脚本。容器常驻后台，所以请把 Docker Desktop 设成开机自启（Settings → General → Start Docker Desktop when you sign in）。端口或项目位置变了，下次启动会自动更新图标；把图标删掉后，脚本不会再放回来；作者自用时不放图标。
+> **桌面图标**：第一次启动成功后，脚本会在桌面放一个图标（Mac 上是名为「CC」的小程序，使用圆角透明图标的完整多尺寸版本；Windows 上是「cc-box」浏览器快捷方式）。双击它直接用 Chrome（Windows 上没有 Chrome 时用 Edge）的独立窗口打开 `http://127.0.0.1:3000`；如果已经有同一地址的窗口，会把它置前而不是再开一个窗口。这个过程不经过启动脚本，容器仍然常驻后台，所以请把 Docker Desktop 设成开机自启（Settings → General → Start Docker Desktop when you sign in）。端口或项目位置变了，下次启动会自动更新图标；把图标删掉后，脚本不会再放回来；作者自用时不放图标。
 
 ### 3. 构建并启动
 

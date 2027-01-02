@@ -710,6 +710,7 @@ start_instance() {
 desktop_app_script() {
   printf '%s\n' '#!/bin/bash' \
     '# CC 桌面图标（由 mac/start.command 生成）：打开前先静默校验出口 IP，未变时直接用独立窗口打开，变化或异常时弹窗确认' \
+    'RES="$(cd "$(dirname "$0")/.." && pwd)/Resources"' \
     "URL='$1'" \
     "REPO='$2'" \
     'if [ -f "$REPO/.env" ] && [ -f "$REPO/proxy/sing-box.json" ]; then' \
@@ -740,10 +741,18 @@ desktop_app_script() {
     '    fi' \
     '  fi' \
     'fi' \
-    'if [ -d "/Applications/Google Chrome.app" ]; then open -na "Google Chrome" --args "--app=$URL"' \
-    'elif [ -d "/Applications/Microsoft Edge.app" ]; then open -na "Microsoft Edge" --args "--app=$URL"' \
-    'elif [ -d "/Applications/Chromium.app" ]; then open -na "Chromium" --args "--app=$URL"' \
-    'else open "$URL"; fi'
+    'if [ -d "/Applications/Google Chrome.app" ]; then APP_NAME="Google Chrome"' \
+    'elif [ -d "/Applications/Microsoft Edge.app" ]; then APP_NAME="Microsoft Edge"' \
+    'elif [ -d "/Applications/Chromium.app" ]; then APP_NAME="Chromium"' \
+    'else open "$URL"; exit 0; fi' \
+    'focus_existing() {' \
+    '  local result' \
+    '  [ -f "$RES/focus-existing.js" ] || return 1' \
+    '  result="$(osascript -l JavaScript "$RES/focus-existing.js" "$APP_NAME" "${URL%/}/" 2>/dev/null)" || return 1' \
+    '  [ "$result" = "found" ]' \
+    '}' \
+    'if pgrep -x "$APP_NAME" >/dev/null 2>&1 && focus_existing; then exit 0; fi' \
+    'open -na "$APP_NAME" --args "--app=$URL"'
 }
 
 # 从圆角透明源图生成完整的多尺寸 iconset（含 Retina @2x），再写入 .app
@@ -777,6 +786,10 @@ ensure_desktop_app() {
   if [ -d "$app" ]; then
     isnew=0
     if [ "$(cat "$exe" 2>/dev/null)" = "$want" ]; then
+      if [ ! -f "$app/Contents/Resources/focus-existing.js" ] || ! cmp -s mac/focus-existing.js "$app/Contents/Resources/focus-existing.js"; then
+        cp mac/focus-existing.js "$app/Contents/Resources/focus-existing.js" || true
+        touch "$app"
+      fi
       if [ ! -f "$app/Contents/Resources/cc-box.icns" ] || [ docs/assets/cc-box-icon.png -nt "$app/Contents/Resources/cc-box.icns" ]; then
         build_desktop_icon "$app" || true
         touch "$app"
@@ -806,6 +819,7 @@ ensure_desktop_app() {
 EOS
   printf '%s\n' "$want" > "$exe"
   chmod 755 "$exe"
+  cp mac/focus-existing.js "$app/Contents/Resources/focus-existing.js" || true
   build_desktop_icon "$app" || true
   touch "$app"
   set_env DESKTOP_SHORTCUT 1
